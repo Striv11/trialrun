@@ -1,0 +1,7 @@
+{
+  "name": "trialrun",
+  "description": "Watch RL agents (Q-learning, DQN, PPO) learn live in your browser, all written from scratch.",
+  "language": "TypeScript",
+  "arc_days": 7,
+  "pages": true
+}

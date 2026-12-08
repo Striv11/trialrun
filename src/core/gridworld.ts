@@ -1,5 +1,6 @@
 import type { Env, Step } from "./env";
 
+export const CLIFF_REWARD = -100;
 export const ACTIONS = ["up", "right", "down", "left"] as const;
 const DELTAS: [number, number][] = [
   [0, -1],
@@ -10,7 +11,9 @@ const DELTAS: [number, number][] = [
 
 /**
  * Grid map legend: `#` wall, `S` start, `G` goal (+1), `X` pit (-1), `.` floor.
+ * `C` is a cliff: stepping on it costs `CLIFF_REWARD` and sends you back to the start (not terminal).
  * Every move costs `stepCost`. Moving into a wall or the edge leaves you in place.
+ * Optional `wind[x]` pushes the agent up by that many cells after each move made from column x.
  */
 export class Gridworld implements Env {
   readonly width: number;
@@ -24,7 +27,11 @@ export class Gridworld implements Env {
   constructor(
     map: string[],
     private stepCost = -0.04,
+    private wind: number[] = [],
   ) {
+    if (wind.length && map[0] && wind.length !== map[0].length) {
+      throw new Error("wind needs one entry per column");
+    }
     this.height = map.length;
     this.width = map[0]?.length ?? 0;
     if (!this.height || map.some((r) => r.length !== this.width)) {
@@ -57,8 +64,9 @@ export class Gridworld implements Env {
     const kind = this.cell(state);
     if (kind === "G" || kind === "X") return { state, reward: 0, done: true };
     const [dx, dy] = DELTAS[action]!;
-    const x = (state % this.width) + dx;
-    const y = Math.floor(state / this.width) + dy;
+    const col = state % this.width;
+    const x = col + dx;
+    const y = Math.max(0, Math.floor(state / this.width) + dy - (this.wind[col] ?? 0));
     let next = state;
     if (
       x >= 0 &&
@@ -70,6 +78,7 @@ export class Gridworld implements Env {
       next = y * this.width + x;
     }
     const k = this.cell(next);
+    if (k === "C") return { state: this.start, reward: CLIFF_REWARD, done: false };
     if (k === "G") return { state: next, reward: 1, done: true };
     if (k === "X") return { state: next, reward: -1, done: true };
     return { state: next, reward: this.stepCost, done: false };
@@ -83,3 +92,18 @@ export class Gridworld implements Env {
 }
 
 export const CLASSIC = ["...G", ".#.X", "S..."];
+
+/** Sutton & Barto cliff walking: the shortest path hugs the cliff, the safe path detours. */
+export const CLIFF = ["............", "............", "............", "SCCCCCCCCCCG"];
+
+/** Windy gridworld (Sutton & Barto example 6.5), 10x7 with upward wind. */
+export const WINDY = [
+  "..........",
+  "..........",
+  "..........",
+  "S......G..",
+  "..........",
+  "..........",
+  "..........",
+];
+export const WINDY_WIND = [0, 0, 0, 1, 1, 1, 2, 2, 1, 0];

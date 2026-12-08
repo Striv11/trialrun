@@ -1,3 +1,4 @@
+import type { Agent } from "./agent";
 import type { Env } from "./env";
 import { Rng } from "./rng";
 
@@ -8,7 +9,7 @@ export interface QConfig {
 }
 
 /** Tabular Q-learning with epsilon-greedy exploration. */
-export class QAgent {
+export class QAgent implements Agent {
   readonly q: Float64Array;
   constructor(
     private env: Env,

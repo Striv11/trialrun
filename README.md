@@ -44,12 +44,13 @@ Planned. Today the core runs under test: `npx vitest run` trains Q-learning on a
 ## Design decisions & trade-offs
 
 - Discrete state ids keep the env interface tiny and let tabular and NN agents share it.
+- Gridworld grew a cliff cell (`C`, reset-to-start penalty) and optional per-column wind so the classic SARSA-vs-Q-learning cliff and windy examples are plain maps. Snake exposes a grid observation rather than a state id, since tabular ids do not scale to it; NN agents (day 4) consume it.
 - Deterministic RNG over `Math.random` for reproducible tests and shareable runs.
 
 ## Roadmap
 
 - [x] Gridworld, Q-learning, value iteration (day 1)
-- [ ] SARSA, Snake, more maps (day 2)
+- [x] SARSA, Expected SARSA, Snake, cliff and windy maps (day 2)
 - [ ] Live UI with map editor (day 3)
 - [ ] MLP + DQN (day 4)
 - [ ] PPO (day 5)

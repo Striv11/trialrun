@@ -17,3 +17,12 @@ Newest entries at the bottom. Each entry records what actually changed, what was
 - Tests: SARSA keeps further from the cliff than Q-learning, Expected SARSA reaches the goal, SARSA solves windy gridworld near optimum, Snake mechanics and determinism.
 - Learned: with an unlearned start state the cliff penalty needs a large episode cap (500) or returns are dominated by timeouts.
 - Next: day 3 live UI (canvas heatmap, controls, Web Worker trainer, map editor). Snake is not yet wired to a tabular agent; value iteration ignores cliff/wind semantics only in that cliff is non-terminal (it works through `transition`).
+
+## 2026-12-09 (day 3)
+
+- Added `Session` (env + TD agent + return history, snapshot of values/policy/binned curve), a pure map editor (`paintCell`, `resizeMap`, `validateMap` with reachability check), and a worker protocol.
+- UI: canvas value heatmap with greedy-policy arrows, reward curve, run/pause/step/speed/epsilon, agent and map presets, click-and-drag map painting that restarts training, empty-state hint, error line for unsolvable maps. Training runs in a Web Worker in 16ms ticks so pause and edits stay responsive.
+- Tests: 8 new (map editing invariants, reachability, session determinism, policy points at goal, curve rises).
+- Learned: keeping S/G unique and non-overwritable in the editor removes a whole class of invalid-map states; validating reachability before starting avoids runs that can never learn.
+- Not done: the 100k steps/s / 60fps budget is unmeasured (vitest config swallowed my ad-hoc benchmark output) and the UI was not exercised in a real browser, so day 3 stays unticked.
+- Next: measure throughput (count env steps, not episodes), add a budget test, browser-check the UI, then day 4 MLP + DQN.

@@ -34,7 +34,7 @@ Requires Node 22+.
 ```
 npm ci
 bash check.sh      # format, lint, types, tests, build
-npm run dev        # UI (placeholder until day 3)
+npm run dev        # live UI: heatmap, policy arrows, reward curve, map editor
 ```
 
 ## Demo
@@ -51,7 +51,7 @@ Planned. Today the core runs under test: `npx vitest run` trains Q-learning on a
 
 - [x] Gridworld, Q-learning, value iteration (day 1)
 - [x] SARSA, Expected SARSA, Snake, cliff and windy maps (day 2)
-- [ ] Live UI with map editor (day 3)
+- [~] Live UI with map editor (day 3): UI and worker landed, performance budget still to measure
 - [ ] MLP + DQN (day 4)
 - [ ] PPO (day 5)
 - [ ] Polish, themes, share links (day 6)

@@ -4,13 +4,115 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>trialrun: watch agents learn</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        background: #111318;
+        color: #e5e7eb;
+      }
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      h1 {
+        margin: 0 0 4px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin: 8px 0;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+      }
+      button {
+        background: #2563eb;
+        color: white;
+        border: 0;
+        border-radius: 6px;
+        padding: 6px 12px;
+        cursor: pointer;
+      }
+      button.tool[aria-pressed="true"] {
+        outline: 2px solid #fbbf24;
+      }
+      button.secondary {
+        background: #374151;
+      }
+      canvas {
+        max-width: 100%;
+        background: #0b0d11;
+        border-radius: 6px;
+        touch-action: none;
+      }
+      #empty {
+        background: #1f2937;
+        border-radius: 6px;
+        padding: 10px 14px;
+      }
+      #error {
+        color: #f87171;
+        min-height: 1.2em;
+      }
+      #stats {
+        font-variant-numeric: tabular-nums;
+        color: #9ca3af;
+      }
+    </style>
   </head>
   <body>
     <main id="app">
       <h1>trialrun</h1>
-      <p>
-        Reinforcement-learning agents learning live in your browser. UI coming on day 3.
-      </p>
+      <p>Reinforcement-learning agents learning live in your browser.</p>
+      <div id="empty">
+        Press <b>Run</b> to start training. Cell colour is the agent's value estimate,
+        arrows are its greedy policy. Pick a tool and click or drag on the grid to edit
+        the map; training restarts after every edit.
+      </div>
+      <div class="row">
+        <button id="run">Run</button>
+        <button id="step" class="secondary">Step</button>
+        <button id="reset" class="secondary">Reset</button>
+        <label
+          >Speed
+          <select id="speed">
+            <option value="1">1 ep/tick</option>
+            <option value="5" selected>5</option>
+            <option value="25">25</option>
+            <option value="0">Turbo</option>
+          </select>
+        </label>
+        <label
+          >Agent
+          <select id="algo">
+            <option value="q">Q-learning</option>
+            <option value="sarsa">SARSA</option>
+            <option value="expected-sarsa">Expected SARSA</option>
+          </select>
+        </label>
+        <label
+          >Map
+          <select id="preset">
+            <option value="classic">Classic 4x3</option>
+            <option value="cliff">Cliff walking</option>
+            <option value="windy">Windy</option>
+          </select>
+        </label>
+        <label
+          >ε <input id="eps" type="range" min="0" max="0.5" step="0.01" value="0.1"
+        /></label>
+      </div>
+      <div class="row" id="tools"></div>
+      <div id="error" role="alert"></div>
+      <canvas id="grid" width="600" height="600" aria-label="Gridworld"></canvas>
+      <canvas id="curve" width="600" height="140" aria-label="Reward curve"></canvas>
+      <div id="stats">Episodes: 0</div>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

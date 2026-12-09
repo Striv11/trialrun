@@ -12,6 +12,10 @@ Seven-day arc. Every milestone has acceptance criteria that can be checked by a 
 | 6   | Product polish                | Landing section, light/dark themes, keyboard shortcuts (space, arrows, `?` help), loading/error states, mobile layout, share-by-URL (map + seed + hyperparameters), performance benchmark with budget enforced in a test                     | [ ]    |
 | 7   | E2E + release                 | Playwright tests for core flows (train, edit map, switch agent, share link); screenshots in README; Pages deployment verified; v0.1.0 tag notes                                                                                              | [ ]    |
 
+### Day 3 status
+
+Done: canvas heatmap + policy arrows, run/pause/step/speed/epsilon controls, reward curve, map editor (wall/floor/start/goal/pit/cliff, restarts training, rejects unreachable goals), Web Worker trainer, empty-state hint. Still open before ticking day 3: measure and enforce the 100k steps/s and 60fps budget (the worker currently reports episodes/s only), and verify the UI in a real browser (no browser available in the daily sandbox; covered by Playwright on day 7).
+
 ## Stretch
 
 - Side-by-side agent comparison with identical seeds.

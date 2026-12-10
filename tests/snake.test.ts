@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { BODY, FOOD, HEAD, Snake } from "../src/core/snake";
 
 test("initial observation has head, body and food", () => {
@@ -51,4 +51,16 @@ test("eating food grows the snake and scores", () => {
 test("rejects tiny boards and bad actions", () => {
   expect(() => new Snake(2)).toThrow();
   expect(() => new Snake(6).step(3)).toThrow();
+});
+
+describe("Snake.features", () => {
+  test("reports heading, wall danger and food direction", () => {
+    const g = new Snake(6, 1);
+    const f = g.features();
+    expect(f.length).toBe(11);
+    expect(f[4]).toBe(1); // heading right at reset
+    expect(f.slice(3, 7).reduce((a, b) => a + b, 0)).toBe(1);
+    for (let i = 0; i < 3; i++) g.step(0); // run into the right wall
+    expect(g.features()[0]).toBe(1);
+  });
 });

@@ -44,7 +44,7 @@ Planned. Today the core runs under test: `npx vitest run` trains Q-learning on a
 ## Design decisions & trade-offs
 
 - Discrete state ids keep the env interface tiny and let tabular and NN agents share it.
-- Gridworld grew a cliff cell (`C`, reset-to-start penalty) and optional per-column wind so the classic SARSA-vs-Q-learning cliff and windy examples are plain maps. Snake exposes a grid observation rather than a state id, since tabular ids do not scale to it; NN agents (day 4) consume it.
+- Gridworld grew a cliff cell (`C`, reset-to-start penalty) and optional per-column wind so the classic SARSA-vs-Q-learning cliff and windy examples are plain maps. Snake exposes a grid observation (and compact egocentric `features()`) rather than a state id, since tabular ids do not scale to it; the DQN consumes the features. The MLP is ~100 lines of plain Float64Array code: ReLU hidden layers, manual backprop, Adam.
 - Deterministic RNG over `Math.random` for reproducible tests and shareable runs.
 
 ## Roadmap
@@ -52,7 +52,7 @@ Planned. Today the core runs under test: `npx vitest run` trains Q-learning on a
 - [x] Gridworld, Q-learning, value iteration (day 1)
 - [x] SARSA, Expected SARSA, Snake, cliff and windy maps (day 2)
 - [~] Live UI with map editor (day 3): UI and worker landed, throughput budget enforced (~1.5M steps/s), browser check pending
-- [ ] MLP + DQN (day 4)
+- [x] MLP with manual backprop (finite-difference checked), replay buffer, DQN on gridworld and Snake (day 4)
 - [ ] PPO (day 5)
 - [ ] Polish, themes, share links (day 6)
 - [ ] Playwright E2E, screenshots, release (day 7)

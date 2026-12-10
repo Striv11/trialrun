@@ -34,3 +34,12 @@ Newest entries at the bottom. Each entry records what actually changed, what was
 - Learned: the earlier "lost" benchmark output was vitest swallowing stdout; the test with `console.log` plus an assertion is more reliable than an ad-hoc script.
 - Not done: 60fps / real-browser check of the UI still needs a browser; day 3 stays unticked until Playwright (day 7) or a manual check.
 - Next: day 4, MLP with manual backprop and finite-difference gradient checks, replay buffer, DQN.
+
+## 2026-12-11 (day 4)
+
+- Added `Mlp` (ReLU hidden layers, linear output, manual backprop, Adam with gradient clipping), `ReplayBuffer` (ring, uniform sampling) and `Dqn` (target network, Huber gradient, seeded) over a small `VecEnv` interface.
+- `Snake.features()`: 11 egocentric features (danger ahead/left/right, heading, food direction) so a tiny MLP can learn Snake without a conv net.
+- Tests: finite-difference gradient check over every parameter, XOR, replay overwrite, DQN reaching near the value-iteration optimum on the one-hot classic gridworld with a greedy rollout that hits the goal, determinism per seed, and Snake DQN (return ~12 vs ~-0.8 random on a 6x6 board).
+- Learned: raw grid-code observations make Snake hard; engineered relative features make it learn in ~4s of CPU.
+- Not done: DQN is not yet wired into the worker/UI (the UI is still tabular only); day 3's browser/60fps check remains open.
+- Next: day 5 PPO (GAE with hand-computed tests), and expose NN agents in the UI.

@@ -71,6 +71,38 @@ export class Snake {
     return g;
   }
 
+  private blocked(dir: number): boolean {
+    const [dx, dy] = DIRS[dir]!;
+    const [hx, hy] = this.body[0]!;
+    const x = hx + dx;
+    const y = hy + dy;
+    return (
+      x < 0 ||
+      y < 0 ||
+      x >= this.size ||
+      y >= this.size ||
+      this.body.slice(0, -1).some(([bx, by]) => bx === x && by === y)
+    );
+  }
+
+  /**
+   * Compact egocentric features for function approximators (11 values): danger straight/left/right,
+   * absolute heading one-hot (4), and whether food is up/right/down/left of the head.
+   */
+  features(): Float32Array {
+    const f = new Float32Array(11);
+    f[0] = this.blocked(this.dir) ? 1 : 0;
+    f[1] = this.blocked((this.dir + 3) % 4) ? 1 : 0;
+    f[2] = this.blocked((this.dir + 1) % 4) ? 1 : 0;
+    f[3 + this.dir] = 1;
+    const [hx, hy] = this.body[0]!;
+    f[7] = this.food[1] < hy ? 1 : 0;
+    f[8] = this.food[0] > hx ? 1 : 0;
+    f[9] = this.food[1] > hy ? 1 : 0;
+    f[10] = this.food[0] < hx ? 1 : 0;
+    return f;
+  }
+
   step(action: number): SnakeStep & { obs: Float32Array } {
     if (action < 0 || action >= SNAKE_ACTIONS) throw new Error("bad action");
     this.dir = (this.dir + (action === 1 ? 3 : action === 2 ? 1 : 0)) % 4;

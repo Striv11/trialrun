@@ -9,9 +9,14 @@ let loopId = 0;
 
 const post = (m: FromWorker) => postMessage(m);
 
-function publish(episodesPerSecond = 0) {
+function publish(episodesPerSecond = 0, stepsPerSecond = 0) {
   if (session)
-    post({ type: "snapshot", snapshot: session.snapshot(), episodesPerSecond });
+    post({
+      type: "snapshot",
+      snapshot: session.snapshot(),
+      episodesPerSecond,
+      stepsPerSecond,
+    });
 }
 
 /**
@@ -22,13 +27,14 @@ function loop(id: number) {
   if (!running || !session || id !== loopId) return;
   const t0 = performance.now();
   let done = 0;
+  const steps0 = session.steps;
   do {
     const n = batch || 50;
     session.train(n);
     done += n;
   } while (!batch && performance.now() - t0 < 12);
   const dt = Math.max(1e-3, (performance.now() - t0) / 1000);
-  publish(done / dt);
+  publish(done / dt, (session.steps - steps0) / dt);
   setTimeout(() => loop(id), 16);
 }
 

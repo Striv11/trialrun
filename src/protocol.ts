@@ -13,5 +13,10 @@ export type ToWorker =
 
 /** Messages worker -> main thread. */
 export type FromWorker =
-  | { type: "snapshot"; snapshot: Snapshot; episodesPerSecond: number }
+  | {
+      type: "snapshot";
+      snapshot: Snapshot;
+      episodesPerSecond: number;
+      stepsPerSecond: number;
+    }
   | { type: "error"; message: string };

@@ -44,3 +44,24 @@ test("setEpsilon changes exploration without resetting learning", () => {
   s.train(10);
   expect(s.episodes).toBe(110);
 });
+
+test("steps counts every environment step", () => {
+  const s = new Session(cfg);
+  expect(s.steps).toBe(0);
+  s.train(10);
+  expect(s.steps).toBeGreaterThanOrEqual(10);
+  const before = s.steps;
+  s.train(5);
+  expect(s.steps).toBeGreaterThan(before);
+});
+
+test("training throughput meets the 100k steps/s budget", () => {
+  const s = new Session({ ...cfg, seed: 1 });
+  s.train(200); // warm up the JIT
+  const steps0 = s.steps;
+  const t0 = performance.now();
+  s.train(3000);
+  const rate = (s.steps - steps0) / ((performance.now() - t0) / 1000);
+  console.log(`throughput: ${Math.round(rate)} steps/s`);
+  expect(rate).toBeGreaterThan(100_000);
+});

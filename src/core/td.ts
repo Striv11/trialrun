@@ -21,20 +21,31 @@ export class TdAgent implements Agent {
     this.q = new Float64Array(env.numStates * env.numActions);
   }
 
-  private row(s: number): number[] {
+  /** Total environment steps taken across all episodes. */
+  steps = 0;
+
+  private maxOf(s: number): number {
     const n = this.env.numActions;
-    return Array.from(this.q.subarray(s * n, s * n + n));
+    let best = this.q[s * n]!;
+    for (let a = 1; a < n; a++) best = Math.max(best, this.q[s * n + a]!);
+    return best;
   }
 
   value(s: number): number {
-    return Math.max(...this.row(s));
+    return this.maxOf(s);
   }
 
+  /** Greedy action, ties broken uniformly at random (always consumes one RNG draw). */
   greedy(s: number): number {
-    const row = this.row(s);
-    const best = Math.max(...row);
-    const ties = row.flatMap((v, i) => (v === best ? [i] : []));
-    return ties[this.rng.int(ties.length)]!;
+    const n = this.env.numActions;
+    const best = this.maxOf(s);
+    let nTies = 0;
+    for (let a = 0; a < n; a++) if (this.q[s * n + a] === best) nTies++;
+    let pick = this.rng.int(nTies);
+    for (let a = 0; a < n; a++) {
+      if (this.q[s * n + a] === best && pick-- === 0) return a;
+    }
+    return 0;
   }
 
   act(s: number): number {
@@ -45,15 +56,17 @@ export class TdAgent implements Agent {
 
   /** Expected Q(s', .) under the epsilon-greedy policy (ties share the greedy mass). */
   private expectedValue(s: number): number {
-    const row = this.row(s);
-    const best = Math.max(...row);
-    const nBest = row.filter((v) => v === best).length;
+    const n = this.env.numActions;
+    const best = this.maxOf(s);
+    let nBest = 0;
+    for (let a = 0; a < n; a++) if (this.q[s * n + a] === best) nBest++;
     const eps = this.cfg.epsilon;
-    const n = row.length;
-    return row.reduce(
-      (sum, v) => sum + v * (eps / n + (v === best ? (1 - eps) / nBest : 0)),
-      0,
-    );
+    let sum = 0;
+    for (let a = 0; a < n; a++) {
+      const v = this.q[s * n + a]!;
+      sum += v * (eps / n + (v === best ? (1 - eps) / nBest : 0));
+    }
+    return sum;
   }
 
   runEpisode(maxSteps = 200): number {
@@ -63,6 +76,7 @@ export class TdAgent implements Agent {
     let total = 0;
     for (let t = 0; t < maxSteps; t++) {
       const r = this.env.step(a);
+      this.steps++;
       const next = r.done ? -1 : this.act(r.state);
       let boot = 0;
       if (!r.done) {

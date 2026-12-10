@@ -80,7 +80,7 @@ function redraw() {
     $("stats").textContent =
       `Episodes: ${n}` +
       (recent ? ` · recent return: ${snapshot!.recentReturn.toFixed(2)}` : "") +
-      (running ? ` · ${Math.round(rate)} episodes/s` : "");
+      (running ? ` · ${Math.round(rate).toLocaleString()} steps/s` : "");
     $("empty").hidden = n > 0 || running;
   }
   requestAnimationFrame(redraw);
@@ -90,7 +90,7 @@ worker.onmessage = (e: MessageEvent<FromWorker>) => {
   const m = e.data;
   if (m.type === "snapshot") {
     snapshot = m.snapshot;
-    rate = m.episodesPerSecond;
+    rate = m.stepsPerSecond;
   } else {
     errorBox.textContent = m.message;
     setRunning(false);

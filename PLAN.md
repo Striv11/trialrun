@@ -14,7 +14,7 @@ Seven-day arc. Every milestone has acceptance criteria that can be checked by a 
 
 ### Day 3 status
 
-Done: canvas heatmap + policy arrows, run/pause/step/speed/epsilon controls, reward curve, map editor (wall/floor/start/goal/pit/cliff, restarts training, rejects unreachable goals), Web Worker trainer, empty-state hint. Still open before ticking day 3: measure and enforce the 100k steps/s and 60fps budget (the worker currently reports episodes/s only), and verify the UI in a real browser (no browser available in the daily sandbox; covered by Playwright on day 7).
+Done: canvas heatmap + policy arrows, run/pause/step/speed/epsilon controls, reward curve, map editor (wall/floor/start/goal/pit/cliff, restarts training, rejects unreachable goals), Web Worker trainer, empty-state hint. Throughput budget now measured and enforced: the worker reports env steps/s, `TdAgent` is allocation-free in the hot path, and a test requires >100k steps/s (measured ~1.5M). Still open before ticking day 3: verify 60fps and the UI in a real browser (no browser in the daily sandbox; Playwright on day 7).
 
 ## Stretch
 

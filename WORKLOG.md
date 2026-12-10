@@ -26,3 +26,11 @@ Newest entries at the bottom. Each entry records what actually changed, what was
 - Learned: keeping S/G unique and non-overwritable in the editor removes a whole class of invalid-map states; validating reachability before starting avoids runs that can never learn.
 - Not done: the 100k steps/s / 60fps budget is unmeasured (vitest config swallowed my ad-hoc benchmark output) and the UI was not exercised in a real browser, so day 3 stays unticked.
 - Next: measure throughput (count env steps, not episodes), add a budget test, browser-check the UI, then day 4 MLP + DQN.
+
+## 2026-12-10 (day 4 calendar, day 3 carry-over)
+
+- Closed the throughput half of day 3: `TdAgent` now counts env steps, the worker reports steps/s (UI shows it), and a test enforces >100k steps/s.
+- Removed per-step array allocation in `TdAgent` (`row()` with `Array.from`/`flatMap`); same RNG draw sequence so seeded results are unchanged. Measured ~1.5M steps/s, about 15x the budget.
+- Learned: the earlier "lost" benchmark output was vitest swallowing stdout; the test with `console.log` plus an assertion is more reliable than an ad-hoc script.
+- Not done: 60fps / real-browser check of the UI still needs a browser; day 3 stays unticked until Playwright (day 7) or a manual check.
+- Next: day 4, MLP with manual backprop and finite-difference gradient checks, replay buffer, DQN.

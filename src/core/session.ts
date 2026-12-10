@@ -45,6 +45,10 @@ export class Session {
     this.maxSteps = config.maxSteps ?? 500;
   }
 
+  get steps(): number {
+    return this.agent.steps;
+  }
+
   get episodes(): number {
     return this.returns.length;
   }

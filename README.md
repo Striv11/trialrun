@@ -51,7 +51,7 @@ Planned. Today the core runs under test: `npx vitest run` trains Q-learning on a
 
 - [x] Gridworld, Q-learning, value iteration (day 1)
 - [x] SARSA, Expected SARSA, Snake, cliff and windy maps (day 2)
-- [~] Live UI with map editor (day 3): UI and worker landed, performance budget still to measure
+- [~] Live UI with map editor (day 3): UI and worker landed, throughput budget enforced (~1.5M steps/s), browser check pending
 - [ ] MLP + DQN (day 4)
 - [ ] PPO (day 5)
 - [ ] Polish, themes, share links (day 6)

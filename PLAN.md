@@ -8,7 +8,7 @@ Seven-day arc. Every milestone has acceptance criteria that can be checked by a 
 | 2   | Environments and more agents  | SARSA and Expected-SARSA; a Snake env (grid obs, 3 actions); cliff-walking and windy gridworld maps; a shared `Agent` interface; tests show SARSA takes the safer path on cliff-walking                                                      | [x]    |
 | 3   | Live UI v1                    | Canvas gridworld with value heatmap and policy arrows, run/pause/step/speed controls, reward curve, map editor (click to place walls/goal/pit); runs at 60fps with 100k steps/s of training in a Web Worker; empty state explains what to do | [ ]    |
 | 4   | Neural nets from scratch: DQN | Tiny autograd-free MLP with manual backprop (gradient-checked vs finite differences in tests), replay buffer, target network; DQN solves the gridworld in one-hot form and learns Snake above random baseline                                | [x]    |
-| 5   | PPO                           | GAE, clipped objective, softmax policy + value head; unit tests for GAE against hand-computed values; PPO beats random on Snake; policy/value heatmaps for the NN agents in the UI                                                           | [ ]    |
+| 5   | PPO                           | GAE, clipped objective, softmax policy + value head; unit tests for GAE against hand-computed values; PPO beats random on Snake; policy/value heatmaps for the NN agents in the UI                                                           | [~]    |
 | 6   | Product polish                | Landing section, light/dark themes, keyboard shortcuts (space, arrows, `?` help), loading/error states, mobile layout, share-by-URL (map + seed + hyperparameters), performance benchmark with budget enforced in a test                     | [ ]    |
 | 7   | E2E + release                 | Playwright tests for core flows (train, edit map, switch agent, share link); screenshots in README; Pages deployment verified; v0.1.0 tag notes                                                                                              | [ ]    |
 
@@ -20,3 +20,7 @@ Done: canvas heatmap + policy arrows, run/pause/step/speed/epsilon controls, rew
 
 - Side-by-side agent comparison with identical seeds.
 - Export/import trained weights as JSON.
+
+### Day 5 status
+
+Done: `gae` (hand-computed tests), softmax policy + value MLPs, clipped objective with entropy bonus, PPO beats random on Snake and reaches the goal on the classic gridworld. Open: policy/value heatmaps for NN agents in the UI (worker is still tabular only); tick day 5 when that lands.

@@ -43,3 +43,11 @@ Newest entries at the bottom. Each entry records what actually changed, what was
 - Learned: raw grid-code observations make Snake hard; engineered relative features make it learn in ~4s of CPU.
 - Not done: DQN is not yet wired into the worker/UI (the UI is still tabular only); day 3's browser/60fps check remains open.
 - Next: day 5 PPO (GAE with hand-computed tests), and expose NN agents in the UI.
+
+## 2026-12-12 (day 5)
+
+- Added `Ppo` (`src/core/ppo.ts`): `gae` as a pure function, softmax policy MLP plus a separate value MLP, rollout collection, advantage normalization, clipped surrogate with entropy bonus and manual gradients through the existing `Mlp`.
+- Tests: GAE against hand-computed values, episode-boundary handling, lambda=1 equals discounted return, softmax stability, determinism per seed, goal reached on classic gridworld, Snake return ~13 vs ~-0.8 random.
+- Learned: the clipped branch contributes exactly zero gradient, so the logit gradient is just `-A*r*(onehot-p)` when unclipped; separate nets avoid needing a shared-trunk backward.
+- Not done: policy/value heatmaps for NN agents in the UI (worker is tabular only), so day 5 is partial; day 3 browser check still open.
+- Next: wire Dqn/Ppo into the worker and render value/policy heatmaps on the gridworld.

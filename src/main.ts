@@ -1,7 +1,6 @@
 import { CLASSIC, CLIFF, WINDY, WINDY_WIND } from "./core/gridworld";
 import { paintCell, validateMap, type Tool } from "./core/mapedit";
-import type { SessionConfig, Snapshot } from "./core/session";
-import type { TdAlgorithm } from "./core/td";
+import type { Algorithm, SessionConfig, Snapshot } from "./core/session";
 import type { FromWorker, ToWorker } from "./protocol";
 import { drawCurve, drawGrid } from "./ui/render";
 
@@ -35,7 +34,7 @@ function config(): SessionConfig {
     map,
     wind: preset === "windy" && map === p.map ? p.wind : undefined,
     stepCost: p.stepCost,
-    algorithm: $<HTMLSelectElement>("algo").value as TdAlgorithm,
+    algorithm: $<HTMLSelectElement>("algo").value as Algorithm,
     cfg: { alpha: 0.5, gamma: preset === "classic" ? 0.95 : 1, epsilon: eps },
     seed: 1,
   };

@@ -53,7 +53,7 @@ Planned. Today the core runs under test: `npx vitest run` trains Q-learning on a
 - [x] SARSA, Expected SARSA, Snake, cliff and windy maps (day 2)
 - [~] Live UI with map editor (day 3): UI and worker landed, throughput budget enforced (~1.5M steps/s), browser check pending
 - [x] MLP with manual backprop (finite-difference checked), replay buffer, DQN on gridworld and Snake (day 4)
-- [~] PPO (day 5): GAE, clipped objective, Snake and gridworld tests done; NN heatmaps in the UI pending
+- [x] PPO (day 5): GAE, clipped objective, Snake and gridworld tests; DQN/PPO value and policy heatmaps in the UI
 - [ ] Polish, themes, share links (day 6)
 - [ ] Playwright E2E, screenshots, release (day 7)
 

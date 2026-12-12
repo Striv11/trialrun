@@ -51,3 +51,12 @@ Newest entries at the bottom. Each entry records what actually changed, what was
 - Learned: the clipped branch contributes exactly zero gradient, so the logit gradient is just `-A*r*(onehot-p)` when unclipped; separate nets avoid needing a shared-trunk backward.
 - Not done: policy/value heatmaps for NN agents in the UI (worker is tabular only), so day 5 is partial; day 3 browser check still open.
 - Next: wire Dqn/Ppo into the worker and render value/policy heatmaps on the gridworld.
+
+## 2026-12-13 (day 5 close-out)
+
+- `Session` now supports `dqn` and `ppo` alongside the TD agents, using a one-hot view of the gridworld (`oneHotEnv`). Snapshots probe the network per state for value (max Q or V) and greedy action, so the existing heatmap and arrows work unchanged; the agent dropdown offers DQN and PPO.
+- PPO trains in rollouts, so `train(n)` runs updates until n more episodes finish; epsilon changes apply to DQN and are a no-op for PPO.
+- Tests: both NN sessions point the goal-adjacent cell at the goal, value it above the start, show an empty snapshot before training; DQN sessions are deterministic per seed.
+- Learned: keeping the snapshot shape agent-agnostic made the UI change a two-line edit.
+- Not done: still no browser check of the UI (60fps, new dropdown entries); throughput of NN agents in the worker is unmeasured. Day 3 stays open.
+- Next: day 6 polish: themes, keyboard shortcuts, share-by-URL, benchmark budget test.

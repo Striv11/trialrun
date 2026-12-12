@@ -65,3 +65,28 @@ test("training throughput meets the 100k steps/s budget", () => {
   console.log(`throughput: ${Math.round(rate)} steps/s`);
   expect(rate).toBeGreaterThan(100_000);
 });
+
+for (const algorithm of ["dqn", "ppo"] as const) {
+  test(`${algorithm}: untrained snapshot is empty, training yields a goal-seeking policy`, () => {
+    const s = new Session({ ...cfg, algorithm, seed: 5 });
+    const empty = s.snapshot();
+    expect(empty.policy.every((p) => p === -1)).toBe(true);
+    s.train(algorithm === "ppo" ? 300 : 250);
+    const snap = s.snapshot();
+    expect(snap.episodes).toBeGreaterThanOrEqual(250);
+    expect(s.steps).toBeGreaterThan(0);
+    // Cell next to the goal points right; value there beats the far corner (start, x=0,y=2).
+    expect(snap.policy[2]).toBe(1);
+    expect(snap.values[2]!).toBeGreaterThan(snap.values[8]!);
+    expect(snap.policy[3]).toBe(-1);
+  });
+}
+
+test("neural sessions are deterministic per seed", () => {
+  const run = () => {
+    const s = new Session({ ...cfg, algorithm: "dqn", seed: 11 });
+    s.train(60);
+    return s.snapshot().values;
+  };
+  expect(run()).toEqual(run());
+});
